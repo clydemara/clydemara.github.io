@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Existential Crisis — by Clyde Mara</title>
+<meta name="description" content="Existential Crisis: Clyde Mara's animated series about Dolion and his friends, and the apparel project behind it.">
+<link rel="stylesheet" href="css/common.css">
+<style>
+/*
+VOICE   indie, a little melancholy, still fun
+IDEA    the series' own world: the blue grid and suns from Clyde's art, episode covers like a shelf of comics
+PICTURE fanned episode covers over a blue grid with two slow suns
+COLOUR  grid blue, sun yellow, black, cream; green from the EXCR logo for links
+TYPE    Gloock titles, Sora body, Space Mono labels
+*/
+:root{--grid:#2b4fa6;--gridline:#183b88;--sun:#f2b632;--excr:#3fd13a}
+body{background:#0d0d0d;color:#f3efe6}
+.bar{--bg:#0d0d0d;color:#f3efe6;border-color:#f3efe6}
+.bar .cm{filter:invert(1)}
+a.back{text-decoration:none}
+
+/* hero: blue grid with suns, from his own art */
+.hero{min-height:100svh;padding:6.5rem clamp(1rem,4vw,3.2rem) 3rem;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2rem;align-items:center;overflow:hidden;border-bottom:2px solid #f3efe6;
+  background-color:var(--grid);background-image:linear-gradient(var(--gridline) 3px,transparent 3px),linear-gradient(90deg,var(--gridline) 3px,transparent 3px);background-size:64px 64px}
+.sun{position:absolute;width:clamp(120px,16vw,230px);pointer-events:none;opacity:.95}
+.sun.s1{left:-40px;bottom:-50px;animation:spin 60s linear infinite}
+.sun.s2{right:34%;top:70px;width:clamp(80px,9vw,130px);animation:spin 70s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .copy{position:relative;z-index:2;background:#0d0d0d;border:2px solid #f3efe6;box-shadow:12px 12px 0 #000;padding:clamp(1.4rem,3vw,2.4rem)}
+.eyebrow{color:var(--excr)}
+.hero h1{font-size:clamp(3.2rem,8vw,7.4rem);color:var(--sun);margin:.5rem 0 1rem}
+.hero .tag{font-family:var(--display);font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.15;margin-bottom:1rem}
+.hero p{font-size:clamp(1rem,1.3vw,1.15rem);max-width:36em;margin-bottom:1.3rem;color:#ddd}
+.stats{display:flex;flex-wrap:wrap;gap:0;border:2px solid #f3efe6;margin-bottom:.4rem}
+.stats div{flex:1 1 0;padding:.55rem .8rem;display:flex;flex-direction:column;gap:.1rem}
+.stats div+div{border-left:2px solid #f3efe6}
+.stats b{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1;color:var(--sun)}
+.statnote{color:#9d998f;font-size:.66rem;margin-bottom:1.3rem}
+.patron{margin-top:1.1rem;font-size:.9rem;color:#a9a59b}
+.patron a{color:#f3efe6;text-decoration-color:var(--sun);text-underline-offset:3px}
+.patron a:hover{color:var(--sun)}
+.hiatus{display:inline-block;margin-top:.5rem;border:2px dashed var(--sun);color:var(--sun);padding:.3rem .6rem;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.btn.yt{background:#ff3333}.btn.ig{background:var(--sun)}.btn.tt{background:#7ad3ff}.btn.pt{background:#ff6a00}.btn.ex{background:var(--excr)}
+.hero .btn{border-color:#000;box-shadow:5px 5px 0 #000}
+.covers{position:relative;z-index:1;height:min(70svh,560px);display:grid;place-items:center}
+.covers a{position:absolute;width:clamp(150px,17vw,240px);aspect-ratio:3/4;border:2px solid #000;box-shadow:10px 10px 0 #000;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.covers a img{width:100%;height:100%;object-fit:cover}
+.covers a:nth-child(1){transform:translate(-62%,-10%) rotate(-12deg)}
+.covers a:nth-child(2){transform:translate(-4%,6%) rotate(-2deg);z-index:2}
+.covers a:nth-child(3){transform:translate(58%,-6%) rotate(10deg)}
+.covers a:hover{z-index:5}
+.covers a:nth-child(1):hover{transform:translate(-62%,-16%) rotate(-6deg) scale(1.06)}
+.covers a:nth-child(2):hover{transform:translate(-4%,0) rotate(0) scale(1.06)}
+.covers a:nth-child(3):hover{transform:translate(58%,-12%) rotate(4deg) scale(1.06)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.covers{height:380px}.sun.s2{right:6%}}
+
+.stk{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(6px 7px 0 rgba(0,0,0,.35));animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-8px) rotate(calc(var(--rot,0deg) + 2deg))}}
+.hero>.stk.badge{right:clamp(1rem,4vw,3rem);bottom:2rem;width:clamp(120px,13vw,190px);--rot:-8deg;border-radius:4px;z-index:2}
+.merch{position:relative}.merch .stk{right:clamp(1rem,4vw,3rem);top:clamp(1.6rem,3vw,2.6rem);width:clamp(90px,10vw,140px);--rot:10deg}
+.merch>header{padding-right:clamp(100px,12vw,170px)}
+.memory-art{width:min(100%,220px);border:2px solid #f3efe6;transform:rotate(3deg);box-shadow:8px 8px 0 var(--grid);align-self:start}
+.season .mlane{grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,200px)}
+.cameo .box{position:relative}
+.cameo .stk{left:calc(-1 * clamp(110px,12vw,170px) - 18px);bottom:-20px;width:clamp(110px,12vw,170px);--rot:-5deg}
+@media (max-width:900px){.hero>.stk.badge{display:none}.cameo .stk{position:relative;left:auto;bottom:auto;display:block;margin:-4.5rem auto .6rem;width:90px}.season .mlane{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.memory-art{display:none}}
+
+/* section heads */
+.sec{padding:clamp(4.5rem,8vw,7rem) clamp(1rem,4vw,3.2rem) clamp(3rem,6vw,5rem);border-bottom:2px solid #f3efe6}
+.sec>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:2.2rem}
+.sec h2{font-size:clamp(2.8rem,7vw,6rem)}
+.sec .intro{max-width:40em;font-size:clamp(1rem,1.3vw,1.15rem);color:#d8d4ca}
+
+/* episodes */
+.season{margin-bottom:3.4rem}
+.season:last-child{margin-bottom:0}
+.season .st{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:baseline;border-top:2px solid #f3efe6;padding-top:1rem;margin-bottom:1.2rem}
+.season .st h3{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.05;color:var(--sun)}
+.season .st p{flex:1 1 22em;color:#cfcac0}
+.season .st .yt{color:var(--excr);text-decoration:none;font-family:var(--mono);font-size:.8rem;text-transform:uppercase;white-space:nowrap}
+.season .st .yt:hover{text-decoration:underline}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:1.2rem}
+.ep{display:block;text-decoration:none;background:#f3efe6;color:#111;border:2px solid #f3efe6;transition:transform .3s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;box-shadow:6px 6px 0 var(--grid)}
+.ep:hover,.ep:focus-visible{transform:translateY(-6px) rotate(-1deg);box-shadow:10px 10px 0 var(--sun)}
+.ep img{aspect-ratio:3/4;width:100%;object-fit:cover;border-bottom:2px solid #111}
+.ep .lab{display:flex;justify-content:space-between;gap:.5rem;padding:.5rem .6rem;align-items:center}
+.ep .lab b{font-size:.95rem}
+.ep .lab span{font-family:var(--mono);font-size:.68rem;text-transform:uppercase}
+.mlane{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:1.6rem;align-items:start}
+.mlane .eplist{display:flex;flex-wrap:wrap;gap:.6rem}
+.mlane .eplist a{border:2px solid #f3efe6;padding:.45rem .8rem;text-decoration:none;font-family:var(--mono);font-size:.8rem;min-height:40px;display:inline-flex;align-items:center;transition:background-color .2s,color .2s}
+.mlane .eplist a:hover{background:#f3efe6;color:#111}
+@media (max-width:640px){.eps{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.ep .lab{flex-direction:column;align-items:flex-start;gap:.1rem}}
+@media (max-width:640px){.mlane{grid-template-columns:1fr}.mlane .ep{max-width:220px}}
+
+/* merch */
+.merch{background:#f3efe6;color:#111}
+.merch .intro{color:#333}
+.drops{display:grid;align-items:start;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1.2rem,2.4vw,2rem)}
+.drop{grid-column:span 6;background:#fff;border:2px solid #111;box-shadow:8px 8px 0 #111;display:flex;flex-direction:column}
+.drop.w4{grid-column:span 4}
+.drop .pics{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));border-bottom:2px solid #111}
+.drop .pics a{display:block;overflow:hidden}
+.drop .pics a+a{border-left:2px solid #111}
+.drop .pics img{aspect-ratio:var(--ar,3/4);width:100%;object-fit:cover;transition:transform .6s}
+.drop .pics a:hover img{transform:scale(1.05)}
+.drop .txt{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.drop h3{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.05}
+.drop .when{color:#555}
+.drop p{font-size:.98rem}
+.drop .go{margin-top:auto;align-self:flex-start;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;text-decoration:none;border:2px solid #111;padding:.4rem .7rem;background:var(--sun);min-height:40px;display:inline-flex;align-items:center}
+.drop .go:hover{background:#111;color:#fff}
+@media (max-width:1000px){.drop,.drop.w4{grid-column:span 12}}
+@media (min-width:640px) and (max-width:1000px){.drop.w4{grid-column:span 6}}
+
+/* sponsorships */
+.spons{background:#b8261c}
+.spons .intro{color:#ffe3dc}
+.spons .drop{box-shadow:8px 8px 0 #000;color:#111}
+
+/* cameo call */
+.cameo{background:var(--grid);background-image:linear-gradient(var(--gridline) 3px,transparent 3px),linear-gradient(90deg,var(--gridline) 3px,transparent 3px);background-size:64px 64px;text-align:center}
+.cameo .box{max-width:780px;margin:0 auto;background:#0d0d0d;border:2px solid #f3efe6;box-shadow:12px 12px 0 #000;padding:clamp(1.6rem,4vw,3rem)}
+.cameo h2{font-size:clamp(2.4rem,6vw,4.6rem);color:var(--sun);margin-bottom:1rem}
+.cameo p{color:#ddd;margin-bottom:1.4rem;font-size:clamp(1rem,1.3vw,1.15rem)}
+.cameo .socials{justify-content:center}
+.cameo .btn{border-color:#000;box-shadow:5px 5px 0 #000}
+
+/* also by */
+.also .eps{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+
+footer{padding:2.4rem clamp(1rem,4vw,3.2rem);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+footer a{color:var(--excr)}
+</style>
+</head>
+<body>
+<div class="cur" id="cur" style="border-color:#f3efe6"></div>
+<header class="bar">
+  <a href="index.html" class="bar-left mono back"><img class="cm" src="img/cm-mark.png" alt="">← Portfolio</a>
+  <nav class="mono" aria-label="Sections"><a href="#episodes">Episodes</a><a href="#merch">Merch</a><a href="#sponsors">Collaborations</a><a href="#cameo">Sponsored cameo</a></nav>
+  <span class="mono">Existential Crisis</span>
+</header>
+
+<main>
+<section class="hero">
+  <svg class="sun s1" viewBox="0 0 200 200" aria-hidden="true"><g fill="var(--sun)"><circle cx="100" cy="100" r="42"/><g id="rays"></g></g></svg>
+  <svg class="sun s2" viewBox="0 0 200 200" aria-hidden="true"><g fill="var(--sun)"><circle cx="100" cy="100" r="42"/><g class="rays2"></g></g></svg>
+  <div class="copy">
+    <span class="mono eyebrow">An animated series by Clyde Mara</span>
+    <h1 class="display">Existential Crisis</h1>
+    <p class="tag">“A tribute to those who still dare to dream.”</p>
+    <p>The story of Dolion and his friends, a bunch of grown-ups getting through life one crisis at a time. It began as animated comics in 2023 and is now in its third season, with an “alternately different” apparel project running alongside it.</p>
+    <div class="stats">
+      <div><b>2.5M+</b><span class="mono">views</span></div>
+      <div><b>275K+</b><span class="mono">likes</span></div>
+      <div><b>22K+</b><span class="mono">followers</span></div>
+    </div>
+    <p class="statnote mono">Seasons 1 to 3 on Instagram, November 2026</p>
+    <div class="socials">
+      <a class="btn yt" href="https://www.youtube.com/@clydemara" target="_blank" rel="noopener">▶ Full episodes on YouTube</a>
+      <a class="btn ig" href="https://www.instagram.com/dolion_the_victim/" target="_blank" rel="noopener">@dolion_the_victim</a>
+      <a class="btn ex" href="https://www.instagram.com/exi_crisis/" target="_blank" rel="noopener">@exi_crisis</a>
+      <a class="btn tt" href="https://www.tiktok.com/@dolionthevictim" target="_blank" rel="noopener">TikTok</a>
+    </div>
+    <p class="patron">Enjoying the series? <a href="https://patreon.com/doliontvclydemara" target="_blank" rel="noopener">Become a patron</a> to keep it going, and see your name in the credits at the end of every episode.</p>
+  </div>
+  <img class="stk badge" src="img/art/badge-red.jpg" alt="Existential Crisis badge">
+  <div class="covers" aria-label="Season covers">
+    <a href="#s1"><img src="img/excr/ep-s1p1.jpg" alt="Season 1 cover"></a>
+    <a href="#s2"><img src="img/excr/ep-s2e3.jpg" alt="Season 2 cover"></a>
+    <a href="#s3"><img src="img/excr/ep-s3e1.jpg" alt="Season 3 cover"></a>
+  </div>
+</section>
+
+<section class="sec" id="episodes">
+  <header>
+    <h2 class="display">Episodes</h2>
+    <p class="intro">Each card opens the episode’s clip on Instagram. Full-length episodes are on my YouTube channel.</p>
+  </header>
+  <div id="seasons"></div>
+</section>
+
+<section class="sec merch" id="merch">
+  <img class="stk" src="img/art/cmmc.png" alt="Crisis Management Mgt Company badge">
+  <header>
+    <h2 class="display">Merch &amp; drops</h2>
+    <p class="intro">Existential Crisis is also an “alternately different” apparel project. The designs come from the same hand-drawn world as the series. Click a picture to see the post.</p>
+  </header>
+  <div class="drops" id="drops"></div>
+</section>
+
+<section class="sec spons" id="sponsors">
+  <header>
+    <h2 class="display">Collaborations &amp; sponsorships</h2>
+    <p class="intro">Custom pieces made with fighters, gyms and events in Borneo.</p>
+  </header>
+  <div class="drops" id="sponsorDrops"></div>
+</section>
+
+<section class="sec also" id="also">
+  <header>
+    <h2 class="display">Also from Dolion’s world</h2>
+    <p class="intro">Side projects, a music video and a show.</p>
+  </header>
+  <div class="eps" id="alsoEps"></div>
+</section>
+
+<section class="sec cameo" id="cameo">
+  <div class="box">
+    <img class="stk" src="img/art/wolf.png" alt="Dolion in a wolf costume">
+    <h2 class="display">Put your brand in an episode</h2>
+    <p>Brands can appear in Existential Crisis as a sponsored cameo: your product or service, drawn into the story. Send me a message and let’s talk.</p>
+    <div class="socials">
+      <a class="btn ig" href="https://www.instagram.com/dolion_the_victim/" target="_blank" rel="noopener">DM on Instagram</a>
+      <a class="btn yt" href="mailto:clydemara01@gmail.com">clydemara01@gmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="mono">
+  <a href="index.html">← Back to the portfolio</a>
+  <span style="color:#a9a59b">Made possible by patrons, credited in every episode. <a href="https://patreon.com/doliontvclydemara" target="_blank" rel="noopener">Join them ↗</a></span>
+  <span>© Clyde Mara · Existential Crisis</span>
+</footer>
+
+<script>
+{
+const IG=code=>`https://www.instagram.com/p/${code}/`;
+/* rays for the suns, wavy like the ones in his art */
+const rays=n=>{let s='';for(let i=0;i<n;i++){const a=i*360/n;s+=`<path transform="rotate(${a} 100 100)" d="M96 58 C92 40 104 30 98 8 C108 26 104 40 106 58 Z"/>`;}return s;};
+document.getElementById('rays').innerHTML=rays(18);document.querySelector('.rays2').innerHTML=rays(16);
+
+const SEASONS=[
+ {id:'s3',t:'Season 3: Chairs at the Table',sub:'Bonds We Forge and Forgo',d:'Friends and friendships: old bonds from the past and new ones being made.',eps:[['s3e1','EP1','DfpAa0qO2Mi']]},
+ {id:'s2',t:'Season 2: Echoes of Dusty Dreams',d:'Grown-ups carrying their disappointments, and the dreams they left behind.',eps:[['s2e1','EP1','DWskatHk4ce'],['s2e2a','EP2 Pt 1','DXUB5m4E93z'],['s2e2','EP2 Pt 2','DXhRy7qk1W_'],['s2e3','EP3','DX50TIlhHZq'],['s2e4','EP4','DZB3IQxPdar'],['s2e5','EP5','DaJ9Y0iP8vT'],['s2e6','EP6','Dcs0n9xhuPl'],['s2x','Extra','DeYU1ehE6iJ']]},
+ {id:'s1',t:'Season 1: The Effort of Being',d:'A three-part animated series, plus an extra episode.',eps:[['s1p1','Part 1','DUf5MKqk2qf'],['s1p2','Part 2','DUyKqASk0Ic'],['s1p3','Part 3','DVEImnmk9Fy'],['s1x','Extra','DVn9lgqk_ps']]},
+];
+const ML=[['Ep.1','CsfbeHQSvMC'],['Ep.2','CsvNYK-yBI4'],['Ep.3','Ctt1dCNyJHa'],['Ep.4','CuzaR87MwqN'],['Ep.5','CzLnk2jyeyl'],['Ep.6','C1xLzxoSimu'],['Ep.7','C1zO0RVyR76'],['Ep.8','C8WwdnrPxOn'],['Ep.9','DCg4GOoPUnR']];
+const card=(img,lab,code,note='Watch clip ↗')=>`<a class="ep" href="${IG(code)}" target="_blank" rel="noopener"><img loading="lazy" src="img/excr/ep-${img}.jpg" alt="${lab} cover"><div class="lab"><b>${lab}</b><span>${note}</span></div></a>`;
+document.getElementById('seasons').innerHTML=SEASONS.map(s=>`<div class="season" id="${s.id}"><div class="st"><h3>${s.t}${s.sub?`<br><small style="font-size:.6em;color:#f3efe6">${s.sub}</small>`:''}</h3><p>${s.d}</p><a class="yt" href="https://www.youtube.com/@clydemara" target="_blank" rel="noopener">Full episodes on YouTube ↗</a></div><div class="eps">${s.eps.map(e=>card(e[0],e[1],e[2])).join('')}</div></div>`).join('')+
+ `<div class="season" id="memory-lane"><div class="st"><h3>Where it began: Dolion The Victim, Memory Lane</h3><p>Nine animated comics from 2023 and 2024 that introduced Dolion.<br><span class="hiatus">Currently on hiatus due to Existential Crisis series production</span></p></div>
+  <div class="mlane">${card('ml1','Memory Lane','CsfbeHQSvMC','Ep.1 ↗')}<div class="eplist">${ML.map(([l,c])=>`<a href="${IG(c)}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div><img class="memory-art" src="img/art/nevermind.jpg" alt="Dolion says Nevermind, end of Ep.1"></div></div>`;
+
+const DROPS=[
+ {t:'Crisis Existentiae',w:'October 2026',p:'Still means existential crisis, but now it sounds like we studied philosophy. A hand-drawn figure split between flesh and line art, with two suns, on a cream tee.',pics:[['crisis-existentiae-art','DeuPEsIEgQm'],['crisis-existentiae-shirt','DeuPXlHSdPI'],['crisis-existentiae-black','DeuOHykyr5D']],link:'DeuPXlHSdPI'},
+ {t:'Crisis Management Management Company',w:'Staff shirt · September 2025',p:'Originally made for the team. A year later the team is still small and still managing crises, our own included, so now anyone can wear it. Our most affordable drop yet.',pics:[['cmmc-logo','DOYxk3xkqJM'],['cmmc-shirt-white','DOdnKP6kn1P'],['cmmc-shirt-black','DOdoUoukiET']],link:'DOYxk3xkqJM'},
+ {t:'Episode 9 shirt',w:'March 2025 · with @dolion_the_victim',p:'An abstract, animation-inspired design that brings Episode 9 of the comic series to life.',pics:[['ep9-panels','DHSf8esyckU'],['ep9-shirt','DHSfigQSPm1']],link:'DHSep50SrL_',cls:'w4'},
+ {t:'Existential Crisis cap',w:'December 2024',p:'Embroidered cap from the Binary Stars drop, which came with its own animation.',pics:[['excr-cap','DDme0UBSUoM']],link:'DDme0UBSUoM',cls:'w4'},
+ {t:'First anniversary',w:'December 2025',p:'One year of creating, sharing and collaborating. Still figuring things out, and that’s part of the fun.',pics:[['anniversary','DR9sItJEsGl']],link:'DR9sItJEsGl',cls:'w4'},
+];
+const SPONS=[
+ {t:'Borneo Fight Fest 2024',w:'Fighters Headband · 30 Nov to 1 Dec 2024',p:'Every registered fighter received our exclusive Fighters Headband, made in crisis as a tribute to those who dare to dream. Thank you to everyone who rocked them in the ring.',pics:[['fightfest-poster','DBxVLWpydCG'],['fighters-headband','DFw7dQaS_c8'],['fightfest-headbands','DFw-QwHRmFn']],link:'DFw-QwHRmFn'},
+ {t:'D1 Championship fight outfit',w:'9 August 2025 · with Bulawan Borneo',p:'A tribal, tiger-themed battle outfit for Lim Zhong Hong of Kinabalu Fighters. Bold, fierce and made for the ring.',pics:[['d1-fighter','DNGWEO-Sq2e']],link:'DNKnw4agjp0'},
+];
+const dropHTML=d=>`<article class="drop ${d.cls||''}"><div class="pics" style="--n:${d.pics.length};--ar:${d.pics.length===1?'4/3':'3/4'}">${d.pics.map(([img,c])=>`<a href="${IG(c)}" target="_blank" rel="noopener"><img loading="lazy" src="img/excr/${img}.jpg" alt="${d.t}"></a>`).join('')}</div>
+ <div class="txt"><span class="mono when">${d.w}</span><h3>${d.t}</h3><p>${d.p}</p><a class="go" href="${IG(d.link)}" target="_blank" rel="noopener">See it on Instagram ↗</a></div></article>`;
+document.getElementById('drops').innerHTML=DROPS.map(dropHTML).join('');
+document.getElementById('sponsorDrops').innerHTML=SPONS.map(dropHTML).join('');
+
+document.getElementById('alsoEps').innerHTML=[
+ card('batzombie-mv','Batzombie music video (fan-made)','DRliWHhE03c','Watch ↗'),
+ card('funtime','Fun Time With Dolion & Clyde','DLZLH9BPWJl','Watch ↗'),
+ card('ml9','Memory Lane Ep.9','DCg4GOoPUnR','Watch ↗'),
+].join('');
+
+const cur=document.getElementById('cur');
+addEventListener('pointermove',e=>{cur.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%)`;
+  const t=e.target.closest('.ep,.drop .pics a,.covers a');cur.classList.toggle('view',!!t);cur.dataset.label='OPEN';},{passive:true});
+}
+</script>
+</body>
+</html>
