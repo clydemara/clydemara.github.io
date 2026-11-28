@@ -135,6 +135,20 @@ section,.blk,.marquee{transition:background-color .7s ease,color .7s ease}
 @media (max-width:1100px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline::before{display:none}.stop.xc{grid-column:1/-1}}
 @media (max-width:600px){.timeline{grid-template-columns:1fr}}
 
+/* ---------- toolbox: software I use ---------- */
+.toolbox{max-width:1300px;margin:4.6rem auto 0;display:grid;grid-template-columns:auto 1fr;gap:1.4rem clamp(1.4rem,4vw,3.4rem);align-items:start}
+.toolbox h3{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4vw,3.4rem);line-height:.92}
+.toolbox h3 small{display:block;margin-top:.7rem;font-size:.72rem}
+.tgroups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 1.2rem}
+.tgroup .mono{display:inline-block;background:var(--ink);color:var(--white);padding:.25rem .6rem;margin-bottom:.85rem}
+.tgroup ul{list-style:none;display:flex;flex-direction:column;gap:.7rem;align-items:flex-start}
+.tool{background:var(--white);border:var(--line);box-shadow:5px 5px 0 var(--ink);padding:.5rem .85rem;font-weight:600;font-size:clamp(.95rem,1.25vw,1.1rem);
+  transform:rotate(var(--r,0deg));transition:transform .25s,box-shadow .25s;white-space:nowrap}
+.tool:hover{transform:translate(3px,3px) rotate(0deg);box-shadow:2px 2px 0 var(--ink)}
+.tool i{font-style:normal;font-weight:400;opacity:.6}
+@media (max-width:1000px){.toolbox{grid-template-columns:1fr}.tgroups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.tgroups{grid-template-columns:1fr;gap:1.3rem}.tgroup ul{flex-direction:row;flex-wrap:wrap;gap:.7rem .6rem}}
+
 /* ---------- works ---------- */
 .works{border-bottom:var(--line);background:var(--cat,var(--purple))}
 .works .head{padding:clamp(5rem,8vw,7rem) clamp(1rem,4vw,3rem) 1.2rem;display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:end;justify-content:space-between;border-bottom:var(--line)}
@@ -352,6 +366,23 @@ section,.blk,.marquee{transition:background-color .7s ease,color .7s ease}
     <div class="stop rv"><span class="yr mono">2023</span><div class="card"><h3>Ministry of Finance</h3><p>Made a short video for the MOF’s Integrity Week Short Video Competition.</p><span class="win">Winner</span></div></div>
     <div class="stop xc rv"><span class="yr mono">2024 to now</span><div class="card"><h3>Existential Crisis</h3><p>My own project: an animated series about Dolion and his friends, plus an “alternately different” apparel brand with merch, custom fight wear and collaborations. <a href="https://www.instagram.com/exi_crisis/" target="_blank" rel="noopener">@exi_crisis ↗</a></p></div></div>
   </div>
+  <div class="toolbox rv" aria-labelledby="toolsTitle">
+    <h3 id="toolsTitle">Software<br>I use<small class="mono">My everyday toolbox</small></h3>
+    <div class="tgroups">
+      <div class="tgroup"><span class="mono">Draw</span><ul>
+        <li class="tool" style="--r:-2deg">Procreate</li>
+        <li class="tool" style="--r:1.5deg">Adobe Fresco</li>
+        <li class="tool" style="--r:-1deg">Linearity Curve</li></ul></div>
+      <div class="tgroup"><span class="mono">Animate</span><ul>
+        <li class="tool" style="--r:1.5deg">Procreate Dreams</li>
+        <li class="tool" style="--r:-2deg">Remotion <i>with Claude</i></li></ul></div>
+      <div class="tgroup"><span class="mono">Edit &amp; design</span><ul>
+        <li class="tool" style="--r:-1.5deg">CapCut</li>
+        <li class="tool" style="--r:2deg">Canva</li></ul></div>
+      <div class="tgroup"><span class="mono">Voice</span><ul>
+        <li class="tool" style="--r:1deg">ElevenLabs</li></ul></div>
+    </div>
+  </div>
 </section>
 
 <section class="works" id="works" data-bg="--purple">
@@ -427,6 +458,7 @@ section,.blk,.marquee{transition:background-color .7s ease,color .7s ease}
       <img class="stk s-peek" src="img/art/dolion-astrud.png" alt="Astrud and Dolion peeking over the edge">
       <dl>
         <dt>Email</dt><dd><a href="mailto:clydemara01@gmail.com">clydemara01@gmail.com</a><button class="copy-btn" data-copy="clydemara01@gmail.com">copy</button></dd>
+        <dt>WhatsApp</dt><dd><a href="https://wa.me/60148542270" target="_blank" rel="noopener">Chat on WhatsApp</a></dd>
         <dt>YouTube</dt><dd><a href="https://www.youtube.com/@clydemara" target="_blank" rel="noopener">@clydemara</a></dd>
         <dt>Instagram</dt><dd><a href="https://www.instagram.com/dolion_the_victim/" target="_blank" rel="noopener">@dolion_the_victim</a></dd>
         <dt>TikTok</dt><dd><a href="https://www.tiktok.com/@dolionthevictim" target="_blank" rel="noopener">@dolionthevictim</a></dd>
