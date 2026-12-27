@@ -198,6 +198,9 @@ section,.blk,.marquee{transition:background-color .7s ease,color .7s ease}
 .app .btn.get{background:var(--orange)}
 .app .btn.soon{opacity:.5;pointer-events:none}
 @media (max-width:820px){.appgrid{grid-template-columns:1fr}}
+@media (min-width:641px){.apps .lede{max-width:min(44em,66%)}}
+@media (min-width:821px){.app.nw{grid-column:1/-1}}
+@media (min-width:1240px){.app.nw{grid-template:auto/minmax(0,1.35fr) minmax(0,1fr)}.app.nw .shot{aspect-ratio:auto;min-height:100%;border-bottom:0;border-right:var(--line)}.app.nw .shot img{aspect-ratio:16/9}.app.nw .body{justify-content:center;padding:1.6rem 1.8rem}.app.nw .row{margin-top:.4rem}.app.nw h3{font-size:clamp(2.2rem,4vw,3.6rem)}}
 .piece .desc{padding:0 .8rem .2rem;font-size:.92rem;color:#333}
 
 .stk{position:absolute;pointer-events:none;z-index:4;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.28));animation:bob 6s ease-in-out infinite}
@@ -401,8 +404,19 @@ section,.blk,.marquee{transition:background-color .7s ease,color .7s ease}
 <section class="apps" id="apps" data-bg="--cream">
   <img class="stk alt s-biker" src="img/art/biker.png" alt="Railan on his motorbike">
   <h2 class="display rv">Apps &amp; games</h2>
-  <p class="lede rv">Small things I build for fun, in my own art style. Both are available to my patrons on Patreon.</p>
+  <p class="lede rv">Small things I build for fun, starring my own characters. One is free to play right here. The other two are available to my patrons on Patreon.</p>
   <div class="appgrid">
+    <article class="app nw rv">
+      <div class="shot"><img src="img/app-nobody-wins.jpg" alt="Nobody Wins start menu: fighters queue up to face Dolion while Astrud holds the cards"></div>
+      <div class="body">
+        <span class="where">Free to play now</span>
+        <h3>Nobody Wins</h3>
+        <p>A card battle game set in Dolion’s bedroom. Roll the dice, get one of twelve fighters, and try to beat Dolion while Astrud deals and judges you quietly. Everyone has their own world, music, attacks and opinions. It plays in your browser, on a phone or a computer.</p>
+        <div class="row">
+          <a class="btn get" href="nobody-wins/" target="_blank" rel="noopener">▶ Play now</a>
+        </div>
+      </div>
+    </article>
     <article class="app dolion rv">
       <div class="shot"><img src="img/app-dolion.jpg" alt="Dolion Desktop App: the chat screen, calculator and scratchpad"></div>
       <div class="body">
