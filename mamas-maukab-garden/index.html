@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mama's Maukab Garden</title>
+<meta name="claude:search" content="Mama's Maukab Garden, a small and cozy pixel garden game. Plant real flowers and trees, look after them through sun, rain and wind, sell cuttings to Jinit, fish in the river for a book of 50 catches, bring visiting animals to David, and decorate the garden. It has no ending and saves by itself.">
+<meta name="description" content="A small, cozy pixel garden that never ends.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8fcbe0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mama's Garden">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body class="safe" data-mode="title">
+<canvas id="garden" aria-label="Your garden. Tap a plant to look after it."></canvas>
+<div id="hud" hidden>
+  <div id="purse"><div class="frame pill" id="coins" aria-label="Coins"></div><div class="frame pill" id="level"></div><div class="frame pill" id="weather"></div></div>
+  <div id="banner" class="frame" role="status"></div>
+  <div id="pips" class="frame" hidden></div>
+  <button class="btn green" id="done" data-do="done" hidden>Done</button>
+  <div id="side"><button class="btn" id="bShop" data-do="shop"></button><button class="btn" id="bPlant" data-do="plant"></button><button class="btn" id="bDeco" data-do="deco"></button><button class="btn" id="bRiver" data-do="river"></button></div>
+  <div id="small"><button class="btn" data-do="album" id="bAlbum" aria-label="Your album"><i class="ic" data-ic="ui_book"></i></button><button class="btn" data-do="night" id="bNight"></button><button class="btn" data-do="gear" id="bGear" aria-label="Settings"><i class="ic" data-ic="ui_gear"></i></button></div>
+  <div id="keys" hidden><button class="btn k0" id="key0" data-do="key:0" aria-label="Low note"></button><button class="btn k1" id="key1" data-do="key:1" aria-label="Middle note"></button><button class="btn k2" id="key2" data-do="key:2" aria-label="High note"></button></div>
+</div>
+<div id="sheet" class="frame" hidden></div>
+<div id="shop" hidden><div class="wall"></div><img class="jean" id="keeper" alt=""><div class="frame desk" id="desk"></div></div>
+<div id="cover" class="cover" hidden><div id="win" class="frame window" role="dialog" aria-modal="true"></div></div>
+<div id="title"><h1 class="board"><img src="img/title.png" alt="Mama's Maukab Garden"></h1><p class="frame" id="load">Opening the garden gate…</p><button class="btn green" id="play" data-do="start" hidden>Play</button></div>
+<div id="turn"><div class="ph"></div><p>Turn your phone sideways to see the garden.</p><button class="btn" data-do="upright">Play it upright anyway</button></div>
+<input type="file" id="file" accept=".txt,text/plain" hidden>
+<script src="js/sprites.js?v=2"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/plants.js?v=2"></script>
+<script src="js/fish.js?v=2"></script>
+<script src="js/state.js?v=2"></script>
+<script src="js/sound.js?v=2"></script>
+<script src="js/game.js?v=2"></script>
+<script src="js/draw.js?v=2"></script>
+<script src="js/scene.js?v=2"></script>
+<script src="js/catch.js?v=2"></script>
+<script src="js/river.js?v=2"></script>
+<script src="js/bites.js?v=2"></script>
+<script src="js/claude-save.js?v=2"></script>
+<script src="js/ui.js?v=2"></script>
+</body>
+</html>
